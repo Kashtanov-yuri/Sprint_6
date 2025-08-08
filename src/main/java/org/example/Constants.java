@@ -1,4 +1,4 @@
-package Test1;
+package org.example;
 
 import java.time.Duration;
 import java.util.Arrays;

@@ -1,7 +1,7 @@
-package Test2;
-
-import Test1.Constants;
-import Test1.DriverManager;
+import org.example.Constants;
+import org.example.DriverManager;
+import org.example.MainPage;
+import org.example.OrderPage;
 import org.junit.jupiter.api.*;
 import org.openqa.selenium.WebDriver;
 import static org.junit.jupiter.api.Assertions.*;
@@ -13,7 +13,7 @@ public class OrderTest {
 
     @BeforeEach
     public void setUp() {
-        driver = Test1.DriverManager.getDriverFirefox();
+        driver = DriverManager.getDriverFirefox();
         mainPage = new MainPage(driver);
         orderPage = new OrderPage(driver);
         driver.get(Constants.BASE_URL);

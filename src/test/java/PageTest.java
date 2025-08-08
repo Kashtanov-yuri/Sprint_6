@@ -1,9 +1,13 @@
-package Test1;
-
+import org.example.Constants;
+import org.example.DriverManager;
 import org.junit.jupiter.api.*;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.MethodSource;
 import org.openqa.selenium.*;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
+import java.util.stream.Stream;
 import static org.junit.jupiter.api.Assertions.*;
 
 public class PageTest {
@@ -21,22 +25,22 @@ public class PageTest {
         DriverManager.quitDriver();
     }
 
-    @Test
-    public void displayCorrectAnswers_whenClickingQuestions() {
-        for (int i = 0; i < Constants.EXPECTED_ANSWERS.size(); i++) {
-            testQuestionAnswer(i + 1, Constants.EXPECTED_ANSWERS.get(i));
-        }
+    private static Stream<Arguments> questionAnswerProvider() {
+        return Stream.of(
+                Arguments.of(1, Constants.EXPECTED_ANSWERS.get(0)),
+                Arguments.of(2, Constants.EXPECTED_ANSWERS.get(1)),
+                Arguments.of(3, Constants.EXPECTED_ANSWERS.get(2)),
+                Arguments.of(4, Constants.EXPECTED_ANSWERS.get(3)),
+                Arguments.of(5, Constants.EXPECTED_ANSWERS.get(4)),
+                Arguments.of(6, Constants.EXPECTED_ANSWERS.get(5)),
+                Arguments.of(7, Constants.EXPECTED_ANSWERS.get(6)),
+                Arguments.of(8, Constants.EXPECTED_ANSWERS.get(7))
+        );
     }
 
-    @Test
-    public void closePreviousAnswer_whenOpeningNewQuestion() {
-        for (int i = 1; i <= Constants.EXPECTED_ANSWERS.size(); i++) {
-            int nextQuestionIndex = i % Constants.EXPECTED_ANSWERS.size() + 1;
-            testAnswerClosing(i, nextQuestionIndex);
-        }
-    }
-
-    private void testQuestionAnswer(int questionNumber, String expectedAnswer) {
+    @ParameterizedTest(name = "Question {0} should display correct answer")
+    @MethodSource("questionAnswerProvider")
+    public void displayCorrectAnswers_whenClickingQuestions(int questionNumber, String expectedAnswer) {
         WebElement question = getQuestionElement(questionNumber);
         WebElement answer = getAnswerElement(questionNumber);
 
@@ -49,7 +53,22 @@ public class PageTest {
                 "Неверный текст ответа для вопроса " + questionNumber);
     }
 
-    private void testAnswerClosing(int questionNumber, int nextQuestionNumber) {
+    private static Stream<Arguments> questionClosingProvider() {
+        return Stream.of(
+                Arguments.of(1, 2),
+                Arguments.of(2, 3),
+                Arguments.of(3, 4),
+                Arguments.of(4, 5),
+                Arguments.of(5, 6),
+                Arguments.of(6, 7),
+                Arguments.of(7, 8),
+                Arguments.of(8, 1)
+        );
+    }
+
+    @ParameterizedTest(name = "Answer for question {0} should close when opening question {1}")
+    @MethodSource("questionClosingProvider")
+    public void closePreviousAnswer_whenOpeningNewQuestion(int questionNumber, int nextQuestionNumber) {
         WebElement question = getQuestionElement(questionNumber);
         WebElement nextQuestion = getQuestionElement(nextQuestionNumber);
         WebElement answer = getAnswerElement(questionNumber);

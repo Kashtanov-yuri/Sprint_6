@@ -1,8 +1,8 @@
-package Test2;
+package org.example;
 
 import org.openqa.selenium.*;
 import org.openqa.selenium.support.ui.*;
-import static Test1.Constants.WAIT_TIMEOUT;
+import static org.example.Constants.WAIT_TIMEOUT;
 
 public class OrderPage {
     private final WebDriver driver;
